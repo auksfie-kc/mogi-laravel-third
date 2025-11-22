@@ -1,0 +1,55 @@
+.owner-body {
+  background-color: #f8f9fa;
+  font-family: 'Helvetica Neue', sans-serif;
+}
+
+.owner-header {
+  background-color: #1e63ff;
+  color: #fff;
+  padding: 10px 20px;
+}
+
+.owner-header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.owner-logo__title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+}
+
+.owner-nav__list {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.owner-nav__list a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.owner-nav__list a:hover {
+  opacity: 0.8;
+}
+
+.logout-btn {
+  background: #fff;
+  color: #1e63ff;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.logout-btn:hover {
+  background: #e8e8e8;
+}

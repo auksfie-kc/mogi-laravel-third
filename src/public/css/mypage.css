@@ -1,0 +1,259 @@
+/* ===== 全体レイアウト ===== */
+.mypage {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap; /* 画面が狭いとき縦並び */
+  background-color: #f4f4f4;
+  padding: 40px;
+  gap: 40px;
+}
+
+.mypage__left {
+  flex: 1;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column; /* 縦方向に並ぶ！ */
+  align-items: flex-start; /* 左寄せ */
+  gap: 20px; /* カード間の余白 */
+}
+
+.mypage__right {
+  flex: 1;
+  min-width: 320px;
+}
+/* ===== お気に入り一覧 ===== */
+.favorites {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-start; /* ← stretchを防ぐ */
+  gap: 24px;
+}
+
+/* ===== カード全体 ===== */
+.favorite-card {
+  width: 250px; /* 小さめカード */
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ===== 画像部分 ===== */
+.favorite-card__image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 150px; /* ← 小さく表示 */
+  overflow: hidden;
+}
+
+.favorite-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 比率維持でトリミング */
+  display: block;
+}
+
+/* ===== 本文部分 ===== */
+.favorite-card__body {
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.favorite-card__title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.favorite-card__tag {
+  color: #777;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+/* ===== フッター部分 ===== */
+.favorite-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 12px;
+}
+
+.favorite-card__button {
+  display: inline-block;
+  background-color: #6d4ebf;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 5px 10px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.favorite-card__button:hover {
+  background-color: #5435a7;
+}
+
+.favorite-heart {
+  font-size: 18px;
+  color: #ff4d4d;
+  position: relative;
+  top: 2px;
+}
+
+/* ===== 予約カード ===== */
+.reservation-card {
+  background-color: #2962ff;
+  color: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 320px; /* カード幅固定 */
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* カードヘッダー */
+.reservation-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+/* ✕ボタン（ボタン化した後の修正版） */
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #fff;
+  opacity: 0.8;
+  cursor: pointer;
+  line-height: 1;
+  display: inline; /* inline化で位置ズレ防止 */
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+.close-btn:hover {
+  opacity: 1;
+  color: #ffcccc;
+}
+
+/* ===== 削除モーダル ===== */
+.delete-modal {
+  display: none;
+  position: fixed;
+  z-index: 10001; /* 通常モーダルより前 */
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.delete-modal__content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+  margin: 20% auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.delete-modal__buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* ボタンデザイン */
+.btn-yes {
+  background-color: #e53935;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.btn-yes:hover {
+  opacity: 0.85;
+}
+
+.btn-no {
+  background-color: #ccc;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.btn-no:hover {
+  background-color: #bbb;
+}
+
+/* ===== モーダル共通（変更用） ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+.modal-content {
+  background: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  animation: fadeIn 0.3s ease;
+}
+
+/* ===== 共通小要素 ===== */
+.form-group {
+  margin-bottom: 12px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.error-message {
+  background-color: #ffe5e5;
+  color: #d8000c;
+  border: 1px solid #d8000c;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.error-message ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* アニメーション */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mypage-detail-button {
+    display: inline-block;
+    background: #1e63ff;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.mypage-detail-button:hover {
+    opacity: 0.8;
+}

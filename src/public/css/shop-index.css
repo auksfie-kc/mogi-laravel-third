@@ -1,0 +1,121 @@
+.shop-list__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.shop-list__title {
+  font-size: 28px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.shop-list__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 横並びを自動調整 */
+  gap: 24px; /* カードの間隔 */
+}
+
+.shop-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+  height: 360px;
+}
+.shop-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+
+.shop-card__image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.shop-card__body {
+  flex: 1;
+  padding: 12px 16px;
+}
+
+.shop-card__name {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.shop-card__area {
+  color: #666;
+  margin-bottom: 12px;
+}
+.shop-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* ← 両端に配置！ */
+  gap: 12px;
+  padding: 12px 16px 16px;
+}
+
+.shop-card__button {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: #6d4ebf; /* パープル系 */
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.shop-card__button:hover {
+  background-color: #5435a7; /* 濃いパープル */
+}
+
+/* ハートボタン全体 */
+.favorite-form {
+  margin-left: auto;
+}
+
+.favorite-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.heart {
+  font-size: 22px;
+  color: #ccc; /* デフォルトはグレー */
+  transition: color 0.2s ease;
+}
+
+.favorite-btn.active .heart {
+  color: #ff4d4d; /* お気に入り済みは赤 */
+}
+
+.heart.disabled {
+  color: #ccc;
+  cursor: default;
+  opacity: 0.6;
+}
+
+
+/* スマホ用 */
+@media (max-width: 768px) {
+
+    .shop-card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .shop-list {
+        grid-template-columns: 1fr;   /* 1列にする */
+        gap: 20px;
+    }
+
+    .shop-card__image {
+        width: 100%;
+        height: auto;
+    }
+}
+

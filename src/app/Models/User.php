@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-use App\Models\Attendance;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -43,13 +42,15 @@ class User extends Authenticatable implements MustVerifyEmail
         'email_verified_at' => 'datetime',
     ];
 
-    public function timestamp()
+
+
+    public function reservations()
     {
-        return $this->hasMany(Attendance::class);
+        return $this->hasMany(Reservation::class);
     }
 
-    public function attendances()
+    public function reviews()
     {
-        return $this->hasMany(Attendance::class);
+        return $this->hasMany(Review::class);
     }
 }

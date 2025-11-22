@@ -1,63 +1,72 @@
 <!DOCTYPE html>
-<html lang="jp">
+<html lang="ja">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/common.css') }}" />
+    <title>@yield('title', 'Shop App')</title>
+    <link rel="stylesheet" href="{{ asset('css/common.css') }}">
     @stack('styles')
-
-    <title>Coachtech
-    </title>
 </head>
 
-<body class="{{ (auth()->check() && auth()->user()->hasVerifiedEmail()) ? 'bg-beige' : 'bg-white' }}">
+<body>
     <header class="header">
-        <div class="header-inner">
-
-            <div class="logo-area">
-                <img src="{{ asset('images/logo.svg') }}" alt="Logo" class="logo">
-            </div>
-
-            <nav class="nav-menu">
-                <ul>
-                    @if (Auth::check()&& Auth::user()->hasVerifiedEmail())
-                    <li>
-                        <form action="{{ route('attendance.list')}}" method="get">
-                            @csrf
-                            <button class="header-nav__button">勤怠一覧</button>
-                        </form>
-                    </li>
-                    <li>
-                        <form action="{{ route('attendance.index')}}" method="get">
-                            @csrf
-                            <button class="header-nav__button">勤怠</button>
-                        </form>
-                    </li>
-
-                    <li>
-                        <form action="{{ route('requests.index')}}" method="get">
-                            @csrf
-                            <button class="header-nav__button">申請</button>
-                        </form>
-                    </li>
-
-                    <li>
-                        <form action="/logout" method="post">
-                            @csrf
-                            <button class="header-nav__button">ログアウト</button>
-                        </form>
-                    </li>
-
-                    @endif
-                </ul>
-            </nav>
+        <!-- ハンバーガーボタン -->
+        <div class="header-left">
+            <button id="menuButton" class="menu-button">☰</button>
+            <h1 class="app-title">Rese</h1>
         </div>
 
     </header>
+
+    <!-- モーダルメニュー -->
+    <div id="menuModal" class="menu-modal">
+        <div class="menu-content">
+            <button id="closeMenu" class="close-button">&times;</button>
+            <ul>
+                <li><a href="{{ route('shops.index') }}">Home</a></li>
+                {{-- ログインしている時だけ表示 --}}
+                @auth
+                <li>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="logout-btn">Logout</button>
+                    </form>
+                </li>
+                <li><a href="{{ route('mypage.index') }}">Mypage</a></li>
+
+                @else
+                <li><a href="{{ route('register') }}">Registration</a></li>
+                <li><a href="{{ route('login') }}">Login</a></li>
+                @endauth
+            </ul>
+        </div>
+    </div>
+
     <main>
         @yield('content')
     </main>
+
+    <script>
+        const menuButton = document.getElementById('menuButton');
+        const closeMenu = document.getElementById('closeMenu');
+        const menuModal = document.getElementById('menuModal');
+
+        menuButton.addEventListener('click', () => {
+            menuModal.style.display = 'flex';
+        });
+
+        closeMenu.addEventListener('click', () => {
+            menuModal.style.display = 'none';
+        });
+
+        // モーダル外クリックで閉じる
+        window.addEventListener('click', (e) => {
+            if (e.target === menuModal) {
+                menuModal.style.display = 'none';
+            }
+        });
+    </script>
 </body>
 
 </html>

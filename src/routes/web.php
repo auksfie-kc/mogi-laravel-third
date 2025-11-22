@@ -1,14 +1,20 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\UserAuthController;
 use App\Http\Controllers\AdminAuthController;
-use App\Http\Controllers\UserAttendanceController;
-use App\Http\Controllers\UserRequestController;
-use App\Http\Controllers\AdminAttendanceController;
-use App\Http\Controllers\AdminStaffController;
-use App\Http\Controllers\AdminRequestController;
-
+use App\Http\Controllers\ShopController;
+use App\Http\Controllers\ReservationController;
+use App\Http\Controllers\MyPageController;
+use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\OwnerController;
+use App\Http\Controllers\OwnerAuthController;
+use App\Http\Controllers\OwnerPasswordController;
+use App\Http\Controllers\OwnerShopController;
+use App\Http\Controllers\OwnerReservationController;
+use App\Http\Controllers\AdminNoticeController;
+use App\Http\Controllers\StripeController;
+use App\Http\Controllers\ReviewController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 /*
@@ -22,9 +28,16 @@ use Illuminate\Http\Request;
 |
 */
 
-Route::get('/', function () {
-    return redirect('/register');
-});
+Route::get('/', [ShopController::class, 'index'])->name('shops.index');
+Route::get('/detail/{shop}', [ShopController::class, 'detail'])->name('shops.detail');
+Route::get('/search', [ShopController::class, 'search'])->name('shops.search');
+
+// 決済後・決済不可戻り用ルート
+Route::get('/checkout/success',[StripeController::class, 'success']
+)->name('checkout.success');
+Route::get('/checkout/cancel',[StripeController::class, 'cancel']
+)->name('checkout.cancel');
+
 
 
 Route::middleware(['auth'])->group(function () {
@@ -37,7 +50,7 @@ Route::middleware(['auth'])->group(function () {
     // メール内のリンクをクリックした時
     Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
         $request->fulfill();
-        return redirect('/attendance'); // 認証後のリダイレクト先
+        return redirect('/'); // 認証後のリダイレクト先
     })->middleware(['signed'])->name('verification.verify');
 
     // 再送信ボタン
@@ -50,20 +63,25 @@ Route::middleware(['auth'])->group(function () {
 
 
 Route::middleware(['auth' ,'verified'])->group(function () {
-
-    Route::get('/attendance', [UserAuthController::class, 'index'])->name('attendance.index');
-
-    Route::post('/attendance/clockin', [UserAttendanceController::class, 'storeClockIn'])->name('timestamp.clockin');
-    Route::post('/attendance/clockout', [UserAttendanceController::class,'storeClockOut'])->name('timestamp.clockout');
-    Route::post('/attendance/rest-start', [UserAttendanceController::class, 'storeRestStart'])->name('rest.start');
-    Route::post('/rest-end', [UserAttendanceController::class, 'storeRestEnd'])->name('rest.end');
-
-    Route::get('/attendance/list/{year?}/{month?}', [UserAttendanceController::class, 'index'])->name('attendance.list');
-    Route::get('/attendance/detail/{id?}', [UserAttendanceController::class, 'show'])->name('attendance.show');
-
-    Route::get('/stamp_correction_request/list', [UserRequestController::class, 'index'])->name('requests.index');
-    Route::post('/user/requests/completed', [UserRequestController::class, 'store'])->name('request.store');
-    Route::get('/user/requests/approval/{attendance?}', [UserRequestController::class, 'approval'])->name('request.approval');
+    Route::post('/reservations', [ReservationController::class, 'store'])->name('reservations.store');
+    Route::get('/done', function () {
+        return view('user.done');
+    })->name('done');
+    Route::patch('/reservations/{reservation}', [ReservationController::class, 'update'])
+        ->name('reservations.update');
+    Route::delete('/reservations/{reservation}', [ReservationController::class, 'destroy'])
+        ->name('reservations.destroy');
+    Route::get('/reservations/{reservation}', [ReservationController::class, 'detail'])
+        ->name('reservations.detail');
+    Route::get('/mypage', [MyPageController::class, 'index'])->name('mypage.index');
+    Route::get('/mypage/arrived', [MyPageController::class, 'arrived'])->name('mypage.arrived');
+    Route::post('/favorites/{shop}', [FavoriteController::class, 'store'])->name('favorites.store');
+    Route::delete('/favorites/{shop}', [FavoriteController::class, 'destroy'])->name('favorites.destroy');
+    Route::get('/checkout/{reservation}',[StripeController::class, 'checkout'])->name('checkout');
+    Route::get('/checkout/success',[StripeController::class, 'success']
+    )->name('checkout.success');
+    Route::get('/review/{reservation}', [ReviewController::class, 'create'])->name('review.create');
+    Route::post('/review/store', [ReviewController::class, 'store'])->name('reviews.store');
 });
 
 
@@ -84,12 +102,42 @@ Route::prefix('admin')->name('admin.')->group(function () {
 //管理者ログイン後よりアクセス可能
 Route::middleware('auth:admin')->group(function () {
 
-    Route::get('/admin/attendance/list/{year?}/{month?}/{day?}', [AdminAttendanceController::class, 'index'])->name('admin.top');
-    Route::get('/admin/attendance/{id?}', [AdminAttendanceController::class, 'show'])->name('admin.attendance.show');
-    Route::post('/admin/attendance/update/{id}', [AdminAttendanceController::class, 'update'])->name('admin.attendance.update');
-    Route::get('/admin/staff/list',[AdminStaffController::class, 'index'])->name('admin.staff.list');
-    Route::get('/admin/attendance/staff/{id?}/{year?}/{month?}', [AdminStaffController::class, 'show'])->name('admin.attendance.staff');
-    Route::get('/admin/requests', [AdminRequestController::class, 'index'])->name('admin.request.index');
-    Route::get('/admin/requests/{id}', [AdminRequestController::class, 'show'])->name('admin.request.show');
-    Route::post('/admin/requests/completed', [AdminRequestController::class, 'approve'])->name('admin.request.approve');
+    Route::get('admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('/owners/create', [OwnerController::class, 'create'])->name('admin.owners.create');
+    Route::post('/owners', [OwnerController::class, 'store'])->name('admin.owners.store');
+    Route::get('/owners', [OwnerController::class, 'index'])->name('admin.owners.index');
+    Route::get('/notice', [AdminNoticeController::class, 'index'])->name('admin.notice.index');
+    Route::post('/notice/send', [AdminNoticeController::class, 'send'])->name('admin.notice.send');
 });
+
+// オーナー側_ログイン・ログアウト
+Route::prefix('owner')->name('owner.')->group(function () {
+    // ログイン画面
+    Route::get('/login', [OwnerAuthController::class, 'create'])->name('login');
+
+    // ログイン処理
+    Route::post('/login', [OwnerAuthController::class, 'store'])->name('login.store');
+
+    // ログアウト
+    Route::delete('/logout', [OwnerAuthController::class, 'destroy'])->name('logout');
+
+});
+
+// オーナー側_ログイン後よりアクセス可能
+Route::middleware('auth:owner')->group(function () {
+    Route::get('/dashboard', [OwnerAuthController::class, 'dashboard'])->name('owner.dashboard');
+    Route::get('/owner/password', [OwnerPasswordController::class, 'edit'])->name('owner.password.edit');
+    Route::post('/owner/password', [OwnerPasswordController::class, 'update'])->name('owner.password.update');
+    Route::get('/owner/shop/edit', [OwnerShopController::class, 'edit'])->name('owner.shop.edit');
+    Route::post('/owner/shop/update', [OwnerShopController::class, 'update'])->name('owner.shop.update');
+    Route::get('/owner/reservations', [OwnerReservationController::class, 'index'])
+    ->name('owner.reservations.index');
+});
+
+// オーナー側_QRコード読み取りと更新（ログイン不要）
+Route::get('/owner/reservations/confirm/{reservation}',
+    [OwnerReservationController::class, 'confirm'])
+    ->name('owner.reservations.confirm');
+Route::patch('/owner/reservations/arrived/{reservation}',
+    [OwnerReservationController::class, 'arrived'])
+    ->name('owner.reservations.arrived');

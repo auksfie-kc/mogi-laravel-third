@@ -1,43 +1,193 @@
-main {
-    display: flex;
-    justify-content: center; /* 横中央 */
-    align-items:flex-start;    /* 縦中央 */
-    min-height: 100vh;      /* 画面全体の高さ */
-    padding: 20px;
-}
-
-.bg-beige {
-  background-color: #f9f7f3;
-}
-
-.bg-white {
-  background-color: #ffffff;
-}
-
-html, body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-}
+/* ヘッダー全体 */
 .header {
-    background: #000;
-    color: #fff;
-    padding: 4px 0;
-}
-.header-inner{
   display: flex;
   justify-content: space-between;
-  align-items: center;
-}
-.nav-menu ul {
-  display: flex;
-  gap: 20px;
-  list-style: none;
+  align-items: center;     /* 縦方向の中央揃え */
+  background-color: #fff;
+  padding: 10px 20px;
+  flex-wrap: wrap;
 }
 
-.header-nav__button{
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* 左上のメニューボタン */
+.menu-button {
+  font-size: 26px;
   background: none;
   border: none;
+  cursor: pointer;
+  color: #1e63ff;
+  transition: 0.3s;
+  margin-right: 15px;      /* タイトルとの間の余白 */
+}
+.menu-button:hover {
+  opacity: 0.7;
+}
+
+/* ===== アプリタイトル ===== */
+.app-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1e63ff;
+}
+
+
+/* モーダル背景 */
+.menu-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0; /* top, right, bottom, leftを全部0に */
+  background-color: #fff; /* 白背景で画面全体を覆う */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* 閉じるボタン（×） */
+.close-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 22px;
+  background-color: #1e63ff;
   color: #fff;
+  border: none;
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.close-button:hover {
+  background-color: #0040d0;
+}
+
+/* メニューリスト */
+.menu-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+.menu-content ul {
+  list-style: none;   /* ← これで・を消す */
+  padding: 0;         /* 左の余白も消すとスッキリ */
+  margin: 0;
+}
+
+.menu-content li {
+  margin: 20px 0;     /* 間隔はこれまで通り */
+}
+
+.menu-content a {
+  color: #1e63ff;
+  font-size: 22px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.menu-content a:hover {
+  color: #0040d0;
+}
+
+/* ===== ログアウトボタン ===== */
+.logout-btn {
+  color: #1e63ff;
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+    color: #0040d0;
+}
+
+/* モーダル内でリスト風に配置される場合の調整 */
+.menu-content form {
+  margin: 0;
+}
+
+/* 検索フォームの右側 */
+.search-form {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden; /* 角丸統一 */
+  width: 550px;
+  margin-left: auto;  /* 右寄せ（中央にしたいなら margin: 0 auto;） */
+  margin-right: 40px;
+}
+
+.search-form select {
+  border: none;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  background-color: transparent;
+  border-right: 1px solid #ddd;
+}
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  padding: 0 8px;
+}
+/* 🔍アイコンボタン */
+.icon-btn {
+  border: none;
+  background: none;
   font-size: 16px;
+  color: #888;
+  cursor: pointer;
+  padding: 8px;
+  transition: 0.3s;
+}
+
+
+/* 検索入力 */
+.search-input-wrapper input {
+  border: none;
+  flex: 1;
+  font-size: 14px;
+  outline: none;
+  padding: 8px 6px;
+}
+
+.search-reset {
+display: inline-block;
+  color: #666;
+  text-decoration: none;
+  padding: 10px 14px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.search-reset:hover {
+color: #1e63ff;
+}
+
+
+/* スマホ用 */
+@media (max-width: 768px) {
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .search-bar {
+        width: 100%;
+    }
 }

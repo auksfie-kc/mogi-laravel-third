@@ -16,7 +16,17 @@ class AdminSeeder extends Seeder
     public function run()
     {
         if (app()->isLocal()) {
-            // 開発環境のみレコードを追加
+
+            Admin::truncate();
+
+            //テスト用１件
+            Admin::create([
+                'name' => 'test_admin',
+                'email' => 'admin@example.com',
+                'password' => Hash::make('admin'),
+            ]);
+
+            // ダミー10件
             Admin::factory()
                 ->count(10)
                 ->sequence(function ($sequence) {

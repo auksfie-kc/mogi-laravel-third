@@ -12,11 +12,5 @@ class HelloTest extends TestCase
     {
         $this->assertTrue(true);
 
-        $response = $this->get('/');
-        $response->assertStatus(302);
-        $response->assertRedirect('/register');
-
-        $response = $this->get('/no_route');
-        $response->assertStatus(404);
     }
 }

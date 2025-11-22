@@ -48,7 +48,7 @@ class AdminAuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('admin.top'));
+        return redirect()->intended(route('admin.dashboard'));
     }
 
     /**

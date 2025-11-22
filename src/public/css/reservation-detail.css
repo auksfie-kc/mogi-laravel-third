@@ -1,0 +1,58 @@
+
+    .reservation-detail {
+        max-width: 480px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .page-title {
+        text-align: center;
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+
+    .detail-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .detail-card p {
+        font-size: 16px;
+        margin: 8px 0;
+    }
+
+    .status-badge {
+        padding: 3px 8px;
+        border-radius: 6px;
+        color: #fff;
+        font-size: 14px;
+    }
+
+    .status-reserved {
+        background: #1e63ff;
+    }
+
+    .status-arrived {
+        background: #28a745;
+    }
+
+    .status-canceled {
+        background: #dc3545;
+    }
+
+    .qr-box {
+        margin: 20px auto;
+        text-align: center;
+        padding: 10px;
+        background: #fafafa;
+        border-radius: 10px;
+    }
+
+    .qr-note {
+        font-size: 13px;
+        color: #888;
+        text-align: center;
+        margin-top: 10px;
+    }

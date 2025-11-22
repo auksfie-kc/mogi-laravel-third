@@ -15,7 +15,7 @@
     </ul>
     @endif
     <div class="login-form__heading">
-        <h2>ログイン</h2>
+        <h2>Login</h2>
     </div>
 
 
@@ -25,7 +25,7 @@
 
         <!--メールアドレス-->
         <div class="form__group-title">
-                <span class="form__label--item">メールアドレス</span>
+                <span class="form__label--item">Email</span>
                 <div class="form__input-text">
                     <input type="email" name="email" value="{{ old('email') }}">
                 </div>
@@ -33,7 +33,7 @@
 
         <!--パスワード-->
         <div class="form__group-title">
-                <span class="form__label--item">パスワード</span>
+                <span class="form__label--item">Password</span>
                 <div class="form__input-text">
                     <input type="password" name="password">
                 </div>
@@ -42,18 +42,11 @@
 
         <!--ログインボタン-->
         <div class="form__button">
-            <button class="form__button-submit" type="submit">ログインする</button>
+            <button class="form__button-submit" type="submit">ログイン</button>
         </div>
 
     </form>
 
-
-    <!-- 会員登録画面へ行くボタン -->
-    <div class="form__register">
-        <form action="/register" method="GET">
-            <button>会員登録はこちら</button>
-        </form>
-    </div>
 
 </div>
 @endsection

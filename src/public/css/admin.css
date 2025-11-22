@@ -1,0 +1,89 @@
+/* ===== ベース ===== */
+.admin-body {
+  background-color: #f5f7fb;
+  color: #333;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  margin: 0;
+}
+
+/* ===== ヘッダー ===== */
+.admin-header {
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 10px 30px;
+}
+
+.admin-header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.admin-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-logo__title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e63ff;
+}
+
+/* ===== ナビメニュー ===== */
+.admin-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-nav__list a {
+  text-decoration: none;
+  color: #1e63ff;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.admin-nav__list a:hover {
+  color: #174fcc;
+}
+
+.logout-btn {
+  border: none;
+  background: none;
+  color: #e74c3c;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.logout-btn:hover {
+  opacity: 0.7;
+}
+
+/* ===== メイン ===== */
+.admin-main {
+  max-width: 1000px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 40px 50px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 768px) {
+  .admin-header__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-main {
+    margin: 20px;
+    padding: 20px;
+  }
+}

@@ -1,65 +1,94 @@
+/* 背景全体 */
+body {
+    background-color: #f2f2f2; /* 薄いグレー */
+    font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* 全体のフォーム配置 */
 .login-form__content {
-    max-width: 400px;
-    margin: 0 auto;
-    padding: 20px;
+    width: 460px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    margin: 100px auto;
+    overflow: hidden;
 }
 
+/* 見出し部分 */
 .login-form__heading {
-    display: flex;
-    justify-content: center;
-    margin-top: 40px;
+    background-color: #2962ff; /* 鮮やかな青 */
+    color: #fff;
+    padding: 14px 20px;
 }
 
-.form__input-text {
-    display: flex;
-    justify-content: center;
-    margin-top: 0px;
-    margin-bottom: 30px;
-}
-
-.form__input-text input {
-    width: 100%;
-    height: 25px;
+.login-form__heading h2 {
     font-size: 18px;
+    margin: 0;
+}
+
+/* フォーム内の余白 */
+.form {
+    padding: 20px 28px;
+}
+
+/* ラベルと入力欄 */
+.form__group-title {
+    margin-bottom: 16px;
 }
 
 .form__label--item {
-    display: flex;
-    align-items: flex-end;
-    font-weight: 600;
-    font-size: 16px;
-    margin-bottom: 4px;
+    display: block;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 5px;
 }
 
+/* テキスト入力 */
+.form__input-text input {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.form__input-text input:focus {
+    outline: none;
+    border-bottom: 2px solid #2962ff;
+}
+
+/* ログインボタン */
 .form__button {
-    display: flex;
-    justify-content: center;
-    margin-top: 60px;
+    text-align: right;
 }
 
 .form__button-submit {
-    width: 100%;
-    background-color: #000;
+    background-color: #2962ff;
     color: #fff;
     border: none;
-    padding: 8px 100px;
-    font-size: 16px;
-    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
 }
 
+.form__button-submit:hover {
+    background-color: #0039cb;
+}
+
+/* 会員登録ボタン */
 .form__register {
-    display: flex;
-    justify-content: center;
-    margin-top: 30px;
+    text-align: center;
+    padding-bottom: 16px;
 }
 
-.form__register button {
-    width: 100%;
-    max-width: 400px;
-    height: 30px;
-    background-color: transparent;
-    border: none;
-    color: #007bff;
-    font-size: 16px;
-    font-weight: 500;
+
+/* エラー表示 */
+ul {
+    list-style: none;
+    color: red;
+    padding: 10px 25px 0;
+    font-size: 13px;
 }

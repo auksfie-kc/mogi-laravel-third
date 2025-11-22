@@ -1,0 +1,245 @@
+.shop-detail__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 40px;
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 左右をちょうど半分ずつに */
+.shop-detail__left {
+  flex: 1;
+  max-width: 50%;
+}
+
+.shop-detail__right {
+  flex: 1;
+  max-width: 50%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+}
+
+/* 戻るリンク */
+.back-link {
+  color: #333;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* 店舗名など */
+.shop-detail__name {
+  font-size: 28px;
+  margin: 10px 0 20px;
+}
+
+.shop-detail__image {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.shop-detail__tags {
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.shop-detail__description {
+  line-height: 1.6;
+  color: #333;
+}
+.shop-detail__reviews {
+  margin-top: 20px;
+    padding: 18px;
+    background: #eef5ff;
+    border-radius: 12px;
+    border: 1px solid #d0e2ff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.review-summary {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.average-rating {
+    color: #ff9800;
+    font-size: 18px;
+}
+
+.average-number {
+    color: #444;
+    margin-left: 4px;
+}
+
+.review-count {
+    color: #555;
+    margin-left: 10px;
+}
+
+.review-zero {
+    color: #777;
+}
+
+/* コメント一覧（スクロール） */
+.review-list {
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 8px;
+    border-top: 1px solid #ddd;
+}
+
+.review-card {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.review-card__header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.review-stars {
+    color: #ff9800;
+    font-size: 16px;
+}
+
+.review-user {
+    font-weight: bold;
+}
+
+.review-date {
+    font-size: 12px;
+    color: #777;
+}
+
+.review-comment {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.4;
+}
+
+/* 画像調整（少し小さくする） */
+.shop-detail__image {
+    width: 350px; 
+    border-radius: 10px;
+}
+
+/* 予約カード */
+.reservation-card {
+  background-color: #3267ff;
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  position: relative; /* ← ボタンを絶対配置するため */
+  padding: 24px 0 80px 0; /* ← 下のボタン分だけ余白を確保 */
+}
+
+/* タイトル */
+.reservation-card__title {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0 0 20px 24px;
+}
+
+/* フォーム全体（上詰め） */
+.reservation-card form {
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px;
+}
+
+/* 入力フォーム */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group input,
+.form-group select {
+  width: 85%;
+  max-width: 360px;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  display: block;
+}
+
+/* 予約内容の要約部分 */
+.reservation-summary {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 10px;
+  margin: 20px 0;
+}
+
+/* ✅ 予約ボタンだけをカード下に固定・左右余白ゼロ */
+.reserve-btn {
+  background-color: #0040ff;
+  color: #fff;
+  border: none;
+  border-radius: 0 0 12px 12px;
+  padding: 14px 0;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+
+  width: 100%;
+  margin: 0;
+  position: absolute; /* ← カードの中で下に固定 */
+  left: 0;
+  bottom: 0;
+}
+
+.reserve-btn:hover {
+  background-color: #0030cc;
+}
+
+.form__error {
+  color: #e60033; /* 赤 */
+  font-size: 17px;
+  margin-top: 4px;
+}
+
+/* ▼ スマホ用 */
+@media (max-width: 768px) {
+  .shop-detail__container {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .shop-detail__left,
+  .shop-detail__right {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .shop-detail__image {
+        width: 100%;
+        height: auto;
+        margin-bottom: 15px;
+    }
+  .shop-detail__reviews {
+        padding: 15px;
+        font-size: 14px;
+    }
+
+  .review-card__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+  .reservation-card {
+    width: 100%;
+    max-width: 100%;
+    padding-bottom: 80px;
+  }
+}

@@ -1,0 +1,59 @@
+    .review-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 30px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .review-title {
+        font-size: 24px;
+        margin-bottom: 20px;
+        color: #1e63ff;
+    }
+
+    .star-rating {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 20px;
+        cursor: pointer;
+        font-size: 32px;
+    }
+
+    .star {
+        color: #ccc;
+        transition: color 0.2s;
+    }
+
+    .star.selected,
+    .star.hover {
+        color: #ffc107;
+    }
+
+    textarea {
+        width: 100%;
+        height: 120px;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+    }
+
+    .submit-btn {
+        display: inline-block;
+        padding: 12px 25px;
+        background: #1e63ff;
+        color: #fff;
+        border-radius: 8px;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .submit-btn:hover {
+        opacity: 0.9;
+    }

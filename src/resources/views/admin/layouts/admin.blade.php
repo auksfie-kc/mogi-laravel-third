@@ -4,66 +4,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/common.css') }}" />
-    @stack('styles')
-    <title>Coachtech
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}" />
+    <title>@yield('title', '管理者画面 | ShopReserve')
     </title>
+    @stack('styles')
 </head>
 
 
-<body class="{{ (auth()->check()) ? 'bg-beige' : 'bg-white' }}">
+<body class="admin-body">
 
-        <header class="header">
-            <div class="header-inner">
+    <header class="admin-header">
+        <div class="admin-header__inner">
 
-                <div class="header__nav">
-                    <a>
-                        <img src="{{ asset('images/logo.svg') }}" alt="Logo" height="35">
-                    </a>
-
-                </div>
-
-                <div class="nav-menu">
-                    <ul>
-                        @if (Auth::guard('admin')->check())
-
-                        <li>
-                            <form action="{{ route('admin.top') }}" method="get">
-                                @csrf
-                                <button class="header-nav__button">勤怠一覧</button>
-                            </form>
-                        </li>
-
-                        <li>
-                            <form action="{{ route('admin.staff.list') }}" method="get">
-                                @csrf
-                                <button class="header-nav__button">スタッフ一覧</button>
-                            </form>
-                        </li>
-
-                        <li>
-                            <form action="{{ route('admin.request.index') }}" method="get">
-                                @csrf
-                                <button class="header-nav__button">申請一覧</button>
-                            </form>
-                        </li>
-
-                        <li>
-                            <form action="{{ route('admin.login.destroy') }}" method="post">
-                                @method('DELETE')
-                                @csrf
-                                <button class="header-nav__button">ログアウト</button>
-                            </form>
-                        </li>
-                        @endif
-                    </ul>
-                </div>
+            <!-- 左：ロゴ -->
+            <div class="admin-logo">
+                <a href="{{ route('admin.dashboard') }}" class="admin-logo__title">Rese 管理
+                </a>
             </div>
 
-        </header>
-        <main>
-            @yield('content')
-        </main>
-    </body>
+            <!-- 右：ナビメニュー -->
+            <nav class="admin-nav">
+                @if (Auth::guard('admin')->check())
+                <ul class="admin-nav__list">
+                    <li><a href="{{ route('admin.dashboard') }}">ダッシュボード</a></li>
+                    <li><a href="{{ route('admin.owners.create') }}">店舗代表者登録</a></li>
+                    <li><a href="{{ route('admin.owners.index') }}">店舗代表者一覧</a></li>
+                    <li><a href="{{ route('admin.notice.index') }}">お知らせ送信</a></li>
+                    <li>
+                        <form action="{{ route('admin.login.destroy') }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="logout-btn">ログアウト</button>
+                        </form>
+                    </li>
+                </ul>
+                @endif
+            </nav>
+        </div>
+
+    </header>
+    <main class="admin-main">
+        @yield('content')
+    </main>
+
+</body>
 
 </html>
