@@ -16,10 +16,10 @@ class DatabaseSeeder extends Seeder
         $this->call([
             AdminSeeder::class,
             UserSeeder::class,
+            OwnerSeeder::class,
             ShopSeeder::class,
             ReservationSeeder::class,
             FavoriteSeeder::class,
-            OwnerSeeder::class,
             ReviewsTableSeeder::class,
         ]);
 

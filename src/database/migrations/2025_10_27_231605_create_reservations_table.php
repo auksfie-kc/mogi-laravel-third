@@ -20,7 +20,8 @@ class CreateReservationsTable extends Migration
             $table->date('reservation_date');
             $table->time('reservation_time');
             $table->integer('people');
-            $table->enum('status', ['reserved', 'canceled'])->default('reserved');
+            $table->enum('status', ['reserved', 'arrived', 'canceled'])
+                ->default('reserved');
             $table->timestamps();
             // 外部キー制約
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');

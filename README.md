@@ -288,7 +288,7 @@ phpMyAdmin:http://localhost:8080/
 - Mailtrap を使用するため、メールテスト環境の設定が必要です
 
 例）
-Email: user@example.com
+Email: test_user@example.com
 Pass: password
 
 ### 店舗オーナー

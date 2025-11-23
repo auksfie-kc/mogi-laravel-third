@@ -25,7 +25,14 @@ class ReservationFactory extends Factory
             'reservation_date' => $this->faker->dateTimeBetween('now', '+1 month')->format('Y-m-d'),
             'reservation_time' => $this->faker->time('H:i'),
             'people' => $this->faker->numberBetween(1, 4),
-            'status' => 'reserved',
+            'status' => $this->faker->randomElement(
+                [
+                    'reserved',
+                    'reserved',
+                    'reserved',
+                    'arrived',
+                    'canceled',
+                ]),
         ];
     }
 }

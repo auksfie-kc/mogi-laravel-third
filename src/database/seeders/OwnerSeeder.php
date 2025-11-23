@@ -17,8 +17,7 @@ class OwnerSeeder extends Seeder
     {
         if (app()->isLocal()) {
 
-            Owner::truncate();
-
+            Owner::query()->delete();
             //テスト用１件
             Owner::create([
                 'name' => 'test_owner',

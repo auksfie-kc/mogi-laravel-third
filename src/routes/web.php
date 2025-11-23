@@ -64,7 +64,7 @@ Route::middleware(['auth'])->group(function () {
 
 Route::middleware(['auth' ,'verified'])->group(function () {
     Route::post('/reservations', [ReservationController::class, 'store'])->name('reservations.store');
-    Route::get('/done', function () {
+    Route::get('/thanks', function () {
         return view('user.done');
     })->name('done');
     Route::patch('/reservations/{reservation}', [ReservationController::class, 'update'])

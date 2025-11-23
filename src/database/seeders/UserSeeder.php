@@ -18,7 +18,7 @@ class UserSeeder extends Seeder
         // 固定のテストユーザー1件
         User::create([
             'name' => 'test_user',
-            'email' => 'user@example.com',
+            'email' => 'test_user@example.com',
             'password' => Hash::make('password'),
         ]);
 
